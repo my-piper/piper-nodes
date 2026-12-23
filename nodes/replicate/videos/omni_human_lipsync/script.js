@@ -3,7 +3,7 @@ import { Replicate } from "../../utils.js";
 
 const COST_PER_SECOND = 0.14;
 
-export function costs({ env, inputs }) {
+function calculateCosts({ env, inputs }) {
   if (Replicate.userScope(env)) {
     return 0;
   }
@@ -41,6 +41,6 @@ export async function run({ env, inputs, state }) {
 
   return next({
     outputs: { video },
-    costs: costs({ env, inputs }),
+    costs: calculateCosts({ env, inputs }),
   });
 }

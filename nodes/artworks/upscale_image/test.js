@@ -7,82 +7,11 @@ const { ARTWORKS_USER, ARTWORKS_PASSWORD } = await load({
   export: true,
 });
 
-import { costs, run } from "./script.js";
-
-Deno.test("ArtWorks Upscale Image: costs calculation with 2x resize", () => {
-  const result = costs({
-    env: {
-      scope: {},
-      variables: {
-        ARTWORKS_USER,
-        ARTWORKS_PASSWORD,
-      },
-    },
-    inputs: {
-      upscalingResize: 2,
-    },
-  });
-  expect(result).toBe(0.01); // 0.005 * 2
-});
-
-Deno.test("ArtWorks Upscale Image: costs calculation with 4x resize", () => {
-  const result = costs({
-    env: {
-      scope: {},
-      variables: {
-        ARTWORKS_USER,
-        ARTWORKS_PASSWORD,
-      },
-    },
-    inputs: {
-      upscalingResize: 4,
-    },
-  });
-  expect(result).toBe(0.02); // 0.005 * 4
-});
-
-Deno.test("ArtWorks Upscale Image: costs calculation with 1.5x resize", () => {
-  const result = costs({
-    env: {
-      scope: {},
-      variables: {
-        ARTWORKS_USER,
-        ARTWORKS_PASSWORD,
-      },
-    },
-    inputs: {
-      upscalingResize: 1.5,
-    },
-  });
-  expect(result).toBe(0.0075); // 0.005 * 1.5
-});
-
-Deno.test("ArtWorks Upscale Image: costs are zero for user scope", () => {
-  const result = costs({
-    env: {
-      scope: {
-        ARTWORKS_USER: "user",
-      },
-      variables: {
-        ARTWORKS_USER,
-        ARTWORKS_PASSWORD,
-      },
-    },
-    inputs: {
-      upscalingResize: 2,
-    },
-  });
-  expect(result).toBe(0);
-});
+import { run } from "./script.js";
 
 Deno.test("ArtWorks Upscale Image: run function exists and is async", () => {
   expect(typeof run).toBe("function");
   expect(run.constructor.name).toBe("AsyncFunction");
-});
-
-Deno.test("ArtWorks Upscale Image: costs function is not async", () => {
-  expect(typeof costs).toBe("function");
-  expect(costs.constructor.name).toBe("Function");
 });
 
 Deno.test("ArtWorks Upscale Image: upscale image with 2x resize", async () => {

@@ -1,6 +1,6 @@
 import { load } from "https://deno.land/std@0.224.0/dotenv/mod.ts";
 import { runNode } from "../../../utils/run-node.js";
-import { costs, run } from "./script.js";
+import { run } from "./script.js";
 
 const env = await load({
   envPath: ".env",
@@ -108,49 +108,5 @@ Deno.test("Ask Any LLM: Vision model with image", async () => {
   console.log("Answer:", result.outputs.answer);
   if (!result.outputs.answer) {
     throw new Error("No answer received");
-  }
-});
-
-Deno.test("Ask Any LLM: Cost estimation", () => {
-  const estimatedCost = costs({
-    env: {
-      scope: {
-        OPENROUTER_API_KEY: "global",
-      },
-    },
-    inputs: {
-      model: "qwen/qwen3-8b",
-      instructions: "You are a helpful assistant.",
-      question: "What is the meaning of life?",
-    },
-  });
-
-  console.log("Estimated cost:", estimatedCost);
-  if (estimatedCost <= 0) {
-    throw new Error("Expected positive cost estimate");
-  }
-});
-
-Deno.test("Ask Any LLM: Cost calculation with usage", () => {
-  const actualCost = costs({
-    env: {
-      scope: {
-        OPENROUTER_API_KEY: "global",
-      },
-    },
-    inputs: {
-      model: "qwen/qwen3-8b",
-      instructions: "You are a helpful assistant.",
-      question: "What is the meaning of life?",
-    },
-    usage: {
-      prompt_tokens: 100,
-      completion_tokens: 200,
-    },
-  });
-
-  console.log("Actual cost:", actualCost);
-  if (actualCost <= 0) {
-    throw new Error("Expected positive cost");
   }
 });

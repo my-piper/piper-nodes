@@ -1,0 +1,63 @@
+version: 2
+title: Moderate output image
+execution: regular
+arrange:
+  x: 0
+  y: 0
+inputs:
+  image:
+    order: 2
+    title: en=Image;ru=Изображение
+    type: image
+    required: true
+    featured: true
+  endpoint:
+    order: 1
+    title: Endpoint
+    type: string
+    required: true
+    default: violations-detector-v5
+  categories:
+    order: 3
+    title: en=Categories;ru=Категории
+    type: string[]
+    required: false
+    default: underage
+    enum:
+      - all|All
+      - underage|Underage
+      - bestiality|Bestiality
+      - human_waste|Human Waste
+      - death|Death
+      - weapons|Weapons
+      - blood|Blood
+      - drugs|Drugs
+      - rape|Rape
+      - ethnic|Ethnic
+  providers:
+    order: 4
+    title: en=Providers;ru=Провайдеры
+    type: string[]
+    required: false
+    default: siglip2
+    enum:
+      - siglip2
+      - clef
+      - qwen3
+      - faces
+      - hal9
+      - hive
+  consensus:
+    order: 5
+    title: en=Consensus;ru=Консенсус
+    type: string
+    required: false
+    default: "off"
+    enum:
+      - off|Off (LGBM only)
+      - majority|Majority (large majority)
+      - all|Unanimous (all available agree)
+outputs:
+  image:
+    title: Image
+    type: image

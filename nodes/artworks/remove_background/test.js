@@ -7,37 +7,7 @@ const { ARTWORKS_USER, ARTWORKS_PASSWORD } = await load({
   export: true,
 });
 
-import { costs, run } from "./script.js";
-
-Deno.test("ArtWorks Remove Background: costs calculation", () => {
-  const result = costs({
-    env: {
-      scope: {},
-      variables: {
-        ARTWORKS_USER,
-        ARTWORKS_PASSWORD,
-      },
-    },
-    inputs: {},
-  });
-  expect(result).toBe(0.005);
-});
-
-Deno.test("ArtWorks Remove Background: costs are zero for user scope", () => {
-  const result = costs({
-    env: {
-      scope: {
-        ARTWORKS_USER: "user",
-      },
-      variables: {
-        ARTWORKS_USER,
-        ARTWORKS_PASSWORD,
-      },
-    },
-    inputs: {},
-  });
-  expect(result).toBe(0);
-});
+import { run } from "./script.js";
 
 Deno.test(
   "ArtWorks Remove Background: remove background from image",

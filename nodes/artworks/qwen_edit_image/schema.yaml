@@ -1,0 +1,98 @@
+version: 1
+title: en=QWEN Edit image;ru=QWEN Редактирование изображения
+description: en=Edits one image, or combines up to three, by a prompt that refers to them as Image 1, 2, 3;ru=Редактирует изображение или объединяет до трёх по подсказке, которая называет их Image 1, 2, 3
+tags:
+  - image-to-image
+  - qwen
+execution: protracted
+script: https://cdn.jsdelivr.net/gh/my-piper/piper-nodes@main/nodes/artworks/qwen_edit_image/script.js
+arrange:
+  x: 1390
+  y: 240
+groups:
+  inputs:
+    base:
+      order: 1
+      title: en=Base parameters;ru=Базовые параметры
+    qwen:
+      order: 2
+      title: en=QWEN parameters;ru=Параметры QWEN
+inputs:
+  checkpoint:
+    order: 1
+    title: en=Checkpoint;ru=Модель
+    group: base
+    type: string
+    required: true
+    default: qwenImageEdit2511_fp8.safetensors
+    enum:
+      - qwenImageEdit2511_fp8.safetensors|QWEN Image SFW
+      - qwnImageEdit_v16Fp8Scaled.safetensors|QWEN Image NSFW
+  image1:
+    order: 2
+    title: en=Image 1;ru=Изображение 1
+    group: base
+    type: image
+    required: true
+    featured: true
+  image2:
+    order: 3
+    title: en=Image 2;ru=Изображение 2
+    group: base
+    type: image
+  image3:
+    order: 4
+    title: en=Image 3;ru=Изображение 3
+    group: base
+    type: image
+  prompt:
+    order: 5
+    title: en=Prompt;ru=Подсказка
+    group: base
+    type: string
+    required: true
+    featured: true
+    multiline: true
+  seed:
+    order: 6
+    title: en=Seed;ru=Начальный шум
+    group: base
+    type: integer
+    placeholder: "-1"
+  megapixels:
+    order: 7
+    title: en=Megapixels;ru=Мегапиксели
+    group: qwen
+    type: float
+    min: 1
+    max: 2
+    step: 0.2
+    default: 1.8
+  smartCrop:
+    order: 8
+    title: en=Smart crop;ru=Умная обрезка
+    group: qwen
+    type: boolean
+outputs:
+  images:
+    title: en=Images;ru=Изображения
+    type: image[]
+  image1:
+    title: en=Image 1;ru=Изображение 1
+    type: image
+    featured: true
+catalog:
+  _id: qwen_edit_image_artworks
+  version: 1
+  category:
+    _id: generate_images
+    title: en=Generate images;ru=Ген. изображений
+  package: artworks
+environment:
+  ARTWORKS_USER:
+    description: Signup at https://artworks.ai/
+    type: string
+    scope: global
+  ARTWORKS_PASSWORD:
+    type: string
+    scope: global

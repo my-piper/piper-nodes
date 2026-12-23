@@ -1,7 +1,7 @@
 import { next } from "../../../../utils/node.js";
 import { Replicate } from "../../utils.js";
 
-export function costs({ env }) {
+function calculateCosts({ env }) {
   if (Replicate.userScope(env)) {
     return 0;
   }
@@ -40,6 +40,6 @@ export async function run({ env, inputs, state }) {
 
   return next({
     outputs: { image: output },
-    costs: costs({ env, inputs }),
+    costs: calculateCosts({ env, inputs }),
   });
 }

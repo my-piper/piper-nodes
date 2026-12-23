@@ -68,7 +68,7 @@ piper-nodes/
 
 ### Node Structure
 
-Each node must export two functions: `costs()` and `run()`.
+Each node must export `run()`. Report execution costs in the result returned by `run()`; nodes do not expose a separate cost estimation function.
 
 ### Step 1: Create Node Directory
 
@@ -85,19 +85,6 @@ import {
   repeat,
   throwError,
 } from "https://cdn.jsdelivr.net/gh/my-piper/piper-node@v2.0.1/index.js";
-
-/**
- * Calculate the cost of running this node
- * @param {Object} params
- * @param {Object} params.env - Environment variables
- * @param {Object} params.inputs - Input values
- * @returns {number} Cost in dollars
- */
-export async function costs({ env, inputs }) {
-  // Return 0 for free operations
-  // Return actual cost for paid APIs
-  return 0;
-}
 
 /**
  * Main node execution function
@@ -504,23 +491,15 @@ export async function run({ env, inputs, state }) {
 }
 ```
 
-### 2. Cost Calculation
+### 2. Execution Costs
 
-Implement accurate cost calculation:
+Report execution costs alongside outputs when the operation completes. Keep any pricing calculations private to the node.
 
 ```javascript
-export async function costs({ env, inputs }) {
-  // Free tier check
-  if (env.scope.API_TOKEN === "free") {
-    return 0;
-  }
-
-  // Calculate based on inputs
-  const basePrice = 0.01;
-  const multiplier = inputs.quality === "high" ? 2 : 1;
-
-  return basePrice * multiplier;
-}
+return next({
+  outputs: { image: result.url },
+  costs: 0.01,
+});
 ```
 
 ### 3. Polling Pattern

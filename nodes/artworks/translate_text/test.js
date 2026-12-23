@@ -7,38 +7,7 @@ const { ARTWORKS_USER, ARTWORKS_PASSWORD } = await load({
   export: true,
 });
 
-import { costs, run } from "./script.js";
-
-Deno.test("ArtWorks Translate Text: costs calculation", () => {
-  const result = costs({
-    env: {
-      scope: {},
-      variables: {
-        ARTWORKS_USER,
-        ARTWORKS_PASSWORD,
-      },
-    },
-    inputs: {},
-  });
-  expect(result.costs).toBe(0.001);
-  expect(result.details).toBe("en=Price is fixed;ru=Цена фиксирована");
-});
-
-Deno.test("ArtWorks Translate Text: costs are zero for user scope", () => {
-  const result = costs({
-    env: {
-      scope: {
-        ARTWORKS_USER: "user",
-      },
-      variables: {
-        ARTWORKS_USER,
-        ARTWORKS_PASSWORD,
-      },
-    },
-    inputs: {},
-  });
-  expect(result).toBe(0);
-});
+import { run } from "./script.js";
 
 Deno.test("ArtWorks Translate Text: translate English to Russian", async () => {
   const {

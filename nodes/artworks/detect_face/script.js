@@ -2,7 +2,7 @@ import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
 import { next, throwError } from "../../../utils/node.js";
 import { ArtWorks } from "../utils.js";
 
-export function costs({ env }) {
+function calculateCosts({ env }) {
   if (env.scope.ARTWORKS_USER === "user") {
     return 0;
   }
@@ -114,6 +114,6 @@ export async function run({ env, inputs, state }) {
         emotion,
       },
     },
-    costs: costs({ env, inputs }),
+    costs: calculateCosts({ env, inputs }),
   });
 }

@@ -10,7 +10,7 @@ function estimateTokens(text) {
 
 const _1M = 1000_000;
 
-export function costs({ env, inputs, usage }) {
+function calculateCosts({ env, inputs, usage }) {
   if (env.scope.OPENROUTER_API_KEY === "user") {
     return 0;
   }
@@ -165,7 +165,7 @@ export async function run({ inputs, env }) {
           const json = JSON.parse(answer);
           return next({
             outputs: { json },
-            costs: costs({ env, inputs, usage }),
+            costs: calculateCosts({ env, inputs, usage }),
           });
         } catch (_e) {
           throwError.fatal("Can't parse JSON answer from model");
@@ -175,7 +175,7 @@ export async function run({ inputs, env }) {
       default:
         return next({
           outputs: { answer },
-          costs: costs({ env, inputs, usage }),
+          costs: calculateCosts({ env, inputs, usage }),
         });
     }
   } catch (error) {

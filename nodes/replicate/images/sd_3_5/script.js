@@ -3,7 +3,7 @@ import { Replicate } from "../../utils.js";
 
 // https://replicate.com/stability-ai/stable-diffusion-3.5-large
 
-export function costs({ env, inputs }) {
+function calculateCosts({ env, inputs }) {
   if (Replicate.userScope(env)) {
     return 0;
   }
@@ -69,6 +69,6 @@ export async function run({ env, inputs, state }) {
 
   return next({
     outputs: { image: output },
-    costs: costs({ env, inputs }),
+    costs: calculateCosts({ env, inputs }),
   });
 }

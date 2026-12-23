@@ -1,7 +1,7 @@
 import { next } from "../../../utils/node.js";
 import { ArtWorks } from "../utils.js";
 
-export function costs({ env }) {
+function calculateCosts({ env }) {
   if (env.scope.ARTWORKS_USER === "user") {
     return 0;
   }
@@ -37,6 +37,6 @@ export async function run({ env, inputs, state }) {
   const { text } = results;
   return next({
     outputs: { text },
-    costs: costs({ env, inputs }),
+    costs: calculateCosts({ env, inputs }),
   });
 }

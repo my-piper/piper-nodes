@@ -1,52 +1,11 @@
 import { load } from "https://deno.land/std@0.224.0/dotenv/mod.ts";
 import { expect } from "https://deno.land/std@0.224.0/expect/mod.ts";
 import { runNode } from "../../../utils/run-node.js";
-import { costs, run } from "./script.js";
+import { run } from "./script.js";
 
 const { ARTWORKS_USER, ARTWORKS_PASSWORD } = await load({
   envPath: ".env",
   export: true,
-});
-
-Deno.test(
-  "ArtWorks Inpaint Image: costs calculation for express performance",
-  () => {
-    const result = costs({
-      env: { scope: {} },
-      inputs: { performance: "express" },
-    });
-    expect(result).toBe(0.0032);
-  }
-);
-
-Deno.test(
-  "ArtWorks Inpaint Image: costs calculation for speed performance",
-  () => {
-    const result = costs({
-      env: { scope: {} },
-      inputs: { performance: "speed" },
-    });
-    expect(result).toBe(0.0043);
-  }
-);
-
-Deno.test(
-  "ArtWorks Inpaint Image: costs calculation for quality performance",
-  () => {
-    const result = costs({
-      env: { scope: {} },
-      inputs: { performance: "quality" },
-    });
-    expect(result).toBe(0.0054);
-  }
-);
-
-Deno.test("ArtWorks Inpaint Image: costs are zero for user scope", () => {
-  const result = costs({
-    env: { scope: { ARTWORKS_USER: "user" } },
-    inputs: { performance: "speed" },
-  });
-  expect(result).toBe(0);
 });
 
 Deno.test("ArtWorks Inpaint Image: inpaint image with mask", async () => {

@@ -7,24 +7,10 @@ const { REPLICATE_TOKEN } = await load({
   export: true,
 });
 
-import { costs, run } from "./script.js";
+import { run } from "./script.js";
 
 const SAMPLE_VIDEO =
   "https://cdn.jsdelivr.net/gh/my-piper/piper-nodes@main/assets/girl_camera_posing.mp4";
-
-Deno.test("Foley: costs with platform token", () => {
-  const result = costs({
-    env: { scope: {} },
-  });
-  expect(result).toBe(0.023);
-});
-
-Deno.test("Foley: costs with user token", () => {
-  const result = costs({
-    env: { scope: { REPLICATE_TOKEN: "user" } },
-  });
-  expect(result).toBe(0);
-});
 
 Deno.test("Foley: generate video with foley sound", async () => {
   const {

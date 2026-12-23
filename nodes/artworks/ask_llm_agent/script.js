@@ -1,7 +1,7 @@
 import { next, throwError } from "../../../utils/node.js";
 import { ArtWorks } from "../utils.js";
 
-export function costs({ env }) {
+function calculateCosts({ env }) {
   if (env.scope.ARTWORKS_USER === "user") {
     return 0;
   }
@@ -81,7 +81,7 @@ export async function run({ env, inputs, state }) {
           .replace(/\`\`\`\s*$/gi, "");
         return next({
           outputs: { json: JSON.parse(json) },
-          costs: costs({ env, inputs }),
+          costs: calculateCosts({ env, inputs }),
         });
       } catch (e) {
         console.error(e);
@@ -92,7 +92,7 @@ export async function run({ env, inputs, state }) {
     default:
       return next({
         outputs: { text: answer.replace(/<think>[\s\S]*?<\/think>/g, "") },
-        costs: costs({ env, inputs }),
+        costs: calculateCosts({ env, inputs }),
       });
   }
 }

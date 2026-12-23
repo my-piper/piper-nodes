@@ -7,7 +7,7 @@ const PRICE_PER_SECOND = {
   "2_6": { audio_on: 0.14, audio_off: 0.07 },
 };
 
-export function costs({ env, inputs }) {
+function calculateCosts({ env, inputs }) {
   if (Fal.userScope(env)) {
     return 0;
   }
@@ -83,6 +83,6 @@ export async function run({ env, inputs, state }) {
 
   return next({
     outputs: { video },
-    costs: costs({ env, inputs }),
+    costs: calculateCosts({ env, inputs }),
   });
 }

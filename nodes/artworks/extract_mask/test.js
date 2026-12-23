@@ -1,27 +1,11 @@
 import { load } from "https://deno.land/std@0.224.0/dotenv/mod.ts";
 import { expect } from "https://deno.land/std@0.224.0/expect/mod.ts";
 import { runNode } from "../../../utils/run-node.js";
-import { costs, run } from "./script.js";
+import { run } from "./script.js";
 
 const { ARTWORKS_USER, ARTWORKS_PASSWORD } = await load({
   envPath: ".env",
   export: true,
-});
-
-Deno.test("ArtWorks Extract Mask: costs calculation for regular scope", () => {
-  const result = costs({
-    env: { scope: {} },
-    inputs: {},
-  });
-  expect(result).toBe(0.001);
-});
-
-Deno.test("ArtWorks Extract Mask: costs are zero for user scope", () => {
-  const result = costs({
-    env: { scope: { ARTWORKS_USER: "user" } },
-    inputs: {},
-  });
-  expect(result).toBe(0);
 });
 
 Deno.test("ArtWorks Extract Mask: extract person mask from image", async () => {

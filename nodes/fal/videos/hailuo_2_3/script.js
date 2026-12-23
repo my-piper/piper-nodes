@@ -8,7 +8,7 @@ const PRICING = {
   "2_3_pro_fast": 0.33,
 };
 
-export function costs({ env, inputs }) {
+function calculateCosts({ env, inputs }) {
   if (Fal.userScope(env)) {
     return 0;
   }
@@ -72,6 +72,6 @@ export async function run({ env, inputs, state }) {
 
   return next({
     outputs: { video },
-    costs: costs({ env, inputs }),
+    costs: calculateCosts({ env, inputs }),
   });
 }

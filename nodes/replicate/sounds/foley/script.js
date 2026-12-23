@@ -7,7 +7,7 @@ const MODEL_VERSION =
 const CHECK_INTERVAL = 3_000;
 const MAX_ATTEMPTS = 100;
 
-export function costs({ env }) {
+function calculateCosts({ env }) {
   if (Replicate.userScope(env)) {
     return 0;
   }
@@ -61,6 +61,6 @@ export async function run({ env, inputs, state }) {
   const outputKey = state.return_audio ? "audio" : "video";
   return next({
     outputs: { [outputKey]: output },
-    costs: costs({ env }),
+    costs: calculateCosts({ env }),
   });
 }

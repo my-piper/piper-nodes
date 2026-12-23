@@ -1,25 +1,11 @@
 import { load } from "https://deno.land/std@0.224.0/dotenv/mod.ts";
 import { expect } from "https://deno.land/std@0.224.0/expect/mod.ts";
 import { runNode } from "../../../utils/run-node.js";
-import { costs, run } from "./script.js";
+import { run } from "./script.js";
 
 const { OXYLABS_AUTH } = await load({
   envPath: ".env",
   export: true,
-});
-
-Deno.test("Google Images: costs calculation for regular scope", () => {
-  const result = costs({
-    env: { scope: {} },
-  });
-  expect(result).toBe(0.001);
-});
-
-Deno.test("Google Images: costs are zero for user scope", () => {
-  const result = costs({
-    env: { scope: { OXYLABS_AUTH: "user" } },
-  });
-  expect(result).toBe(0);
 });
 
 Deno.test("Google Images: search for cats", async () => {

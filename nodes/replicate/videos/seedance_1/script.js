@@ -19,7 +19,7 @@ const COST_PER_SECOND = {
   },
 };
 
-export function costs({ env, inputs }) {
+function calculateCosts({ env, inputs }) {
   if (Replicate.userScope(env)) {
     return 0;
   }
@@ -80,6 +80,6 @@ export async function run({ env, inputs, state }) {
 
   return next({
     outputs: { video },
-    costs: costs({ env, inputs }),
+    costs: calculateCosts({ env, inputs }),
   });
 }

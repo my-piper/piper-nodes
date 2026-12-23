@@ -1,6 +1,6 @@
 import { next, throwError } from "../../../utils/node.js";
 
-export function costs({ env }) {
+function calculateCosts({ env }) {
   if (env.scope.OXYLABS_AUTH === "user") {
     return 0;
   }
@@ -54,6 +54,6 @@ export async function run({ env, inputs }) {
 
   return next({
     outputs: { images: images.slice(0, 6).map(({ image }) => image) },
-    cost: costs({ env }),
+    cost: calculateCosts({ env }),
   });
 }

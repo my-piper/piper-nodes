@@ -3,7 +3,7 @@ import { Replicate } from "../../utils.js";
 
 const PRICE_PER_1K_CHARS = 0.025;
 
-export function costs({ env, inputs }) {
+function calculateCosts({ env, inputs }) {
   if (Replicate.userScope(env)) {
     return 0;
   }
@@ -58,6 +58,6 @@ export async function run({ env, inputs, state }) {
 
   return next({
     outputs: { audio },
-    costs: costs({ env, inputs }),
+    costs: calculateCosts({ env, inputs }),
   });
 }

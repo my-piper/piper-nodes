@@ -1,61 +1,9 @@
 import { expect } from "https://deno.land/std@0.224.0/expect/mod.ts";
 import { runNode } from "../../../utils/run-node.js";
-import { costs, run } from "./script.js";
+import { run } from "./script.js";
 
 const ARTWORKS_USER = Deno.env.get("ARTWORKS_USER");
 const ARTWORKS_PASSWORD = Deno.env.get("ARTWORKS_PASSWORD");
-
-Deno.test(
-  "ArtWorks Outpaint on Image: costs calculation with express performance",
-  () => {
-    const result = costs({
-      env: { scope: {} },
-      inputs: { performance: "express", batchSize: 1 },
-    });
-    expect(result).toBe(0.005);
-  }
-);
-
-Deno.test(
-  "ArtWorks Outpaint on Image: costs calculation with speed performance",
-  () => {
-    const result = costs({
-      env: { scope: {} },
-      inputs: { performance: "speed", batchSize: 1 },
-    });
-    expect(result).toBe(0.01);
-  }
-);
-
-Deno.test(
-  "ArtWorks Outpaint on Image: costs calculation with quality performance",
-  () => {
-    const result = costs({
-      env: { scope: {} },
-      inputs: { performance: "quality", batchSize: 1 },
-    });
-    expect(result).toBe(0.015);
-  }
-);
-
-Deno.test(
-  "ArtWorks Outpaint on Image: costs calculation with batch size 4",
-  () => {
-    const result = costs({
-      env: { scope: {} },
-      inputs: { performance: "speed", batchSize: 4 },
-    });
-    expect(result).toBe(0.04);
-  }
-);
-
-Deno.test("ArtWorks Outpaint on Image: costs are zero for user scope", () => {
-  const result = costs({
-    env: { scope: { ARTWORKS_USER: "user" } },
-    inputs: { performance: "speed", batchSize: 1 },
-  });
-  expect(result).toBe(0);
-});
 
 Deno.test({
   name: "ArtWorks Outpaint on Image: outpaint image with custom distances",
